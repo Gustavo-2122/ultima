@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nossa História ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffd6e7;
+text-align:center;
+overflow:hidden;
+}
+
+/* FUNDO CORAÇÕES */
+
+#fundo{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:subir linear infinite;
+}
+
+@keyframes subir{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* TELAS */
+
+.tela{
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+padding:20px;
+}
+
+.ativa{
+display:flex;
+}
+
+/* BOTÕES */
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+width:80%;
+max-width:300px;
+}
+
+/* MINI JOGO */
+
+#jogo{
+width:90vw;
+max-width:420px;
+height:60vw;
+max-height:300px;
+border-radius:20px;
+position:relative;
+overflow:hidden;
+}
+
+/* BARRA PROGRESSO */
+
+#barra{
+width:90vw;
+max-width:420px;
+height:15px;
+background:#ffc3d6;
+border-radius:10px;
+margin:15px auto;
+}
+
+#progresso{
+height:100%;
+width:0%;
+background:#ff4d6d;
+border-radius:10px;
+}
+
+/* QUIZ */
+
+.quiz-box{
+background:white;
+padding:30px;
+border-radius:20px;
+width:90vw;
+max-width:420px;
+}
+
+.opcao{
+background:#ffe6ef;
+padding:12px;
+margin:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* TEXTO FINAL MOBILE */
+
+.texto-final{
+width:90%;
+max-width:600px;
+font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="fundo"></div>
+
+<!-- TELA 1 -->
+
+<div id="tela1" class="tela ativa">
+<h1>💗 BEM VINDA 💗</h1>
+<p>Preparei algo especial para você</p>
+<button onclick="trocarTela(2)">Começar</button>
+</div>
+<!-- MINI JOGO -->
+
+<div id="tela2" class="tela">
+
+<h2>🎮 Mini Jogo</h2>
+
+<p>Tempo restante: <span id="tempoJogo">30</span>s</p>
+
+<p>Acertos: <span id="acertos">0</span></p>
+
+<div id="jogo"></div>
+
+<div id="barra">
+<div id="progresso"></div>
+</div>
+
+</div>
+
+<!-- RESULTADO -->
+
+<div id="tela3" class="tela">
+
+<h2>🏆 Resultado</h2>
+
+<p id="resultado"></p>
+
+<button onclick="trocarTela(4)">Continuar</button>
+
+</div>
+
+<!-- TEMPO JUNTOS -->
+
+<div id="tela4" class="tela">
+
+<h2>⏳ Nosso tempo juntos</h2>
+
+<h1 id="contador"></h1>
+
+<button onclick="trocarTela(5)">Quiz do casal</button>
+
+</div>
+
+<!-- QUIZ -->
+
+<div id="tela5" class="tela">
+
+<div class="quiz-box">
+
+<h2 id="pergunta"></h2>
+
+<div id="opcoes"></div>
+
+<p id="feedback"></p>
+
+</div>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="tela6" class="tela">
+
+<h1>💌 Para você</h1>
+
+<p class="texto-final">
+
+Desde o dia <b>25/06/2024</b> minha vida ficou muito mais especial.<br><br>
+
+Cada momento ao seu lado é único.<br>
+Cada risada, cada conversa e cada lembrança que criamos juntos faz tudo valer a pena.<br><br>
+
+Não importa quantos dias passem...<br>
+Eu sempre vou querer continuar escrevendo essa história com você.<br><br>
+
+❤️ Eu te amo muito meu momo, FELIZ DIA DAS MULHERES MINHA PRINCESA ❤️
+
+</p>
+
+</div>
+
+<script>
+
+/* TROCAR TELAS */
+
+function trocarTela(n){
+
+document.querySelectorAll(".tela").forEach(t=>{
+t.classList.remove("ativa")
+})
+
+document.getElementById("tela"+n).classList.add("ativa")
+
+}
+
+/* FUNDO CORAÇÕES */
+
+function coracao(){
+
+let c=document.createElement("div")
+
+c.className="heart"
+c.innerHTML="💗"
+
+c.style.left=Math.random()*100+"%"
+c.style.bottom="-20px"
+c.style.fontSize=(Math.random()*20+10)+"px"
+c.style.animationDuration=(Math.random()*6+4)+"s"
+
+document.getElementById("fundo").appendChild(c)
+
+setTimeout(()=>c.remove(),8000)
+
+}
+
+setInterval(coracao,300)
+
+/* MINI JOGO */
+
+let tempo=30
+let acertos=0
+let jogoAtivo=true
+
+let timer=setInterval(()=>{
+
+tempo--
+
+document.getElementById("tempoJogo").innerText=tempo
+
+if(tempo<=0){
+
+clearInterval(timer)
+jogoAtivo=false
+finalizarJogo()
+
+}
+
+},1000)
+
+function spawn(){
+
+if(!jogoAtivo)return
+
+let k=document.createElement("div")
+
+k.innerHTML="😺"
+k.style.fontSize="50px"
+k.style.position="absolute"
+k.style.cursor="pointer"
+
+let largura=document.getElementById("jogo").offsetWidth
+let altura=document.getElementById("jogo").offsetHeight
+
+k.style.left=Math.random()*(largura-60)+"px"
+k.style.top=Math.random()*(altura-60)+"px"
+
+k.onclick=()=>{
+
+acertos++
+
+document.getElementById("acertos").innerText=acertos
+
+let progresso = Math.min(acertos*5,100)
+document.getElementById("progresso").style.width = progresso+"%"
+
+k.remove()
+
+}
+
+document.getElementById("jogo").appendChild(k)
+
+setTimeout(()=>k.remove(),2000)
+
+}
+
+setInterval(spawn,700)
+
+/* RESULTADO */
+
+function finalizarJogo(){
+
+trocarTela(3)
+
+let premio=""
+
+if(acertos>=20){
+premio="🎁 Vale um encontro especial + chocolate 🍫"
+}
+else if(acertos>=15){
+premio="🎀 Vale uma Hello Kitty"
+}
+else if(acertos>=10){
+premio="🍬 Vale um doce"
+}
+else if(acertos>=5){
+premio="💋 Vale um beijo"
+}
+else{
+premio="🤗 Vale um cheiro"
+}
+
+document.getElementById("resultado").innerHTML=
+"Você acertou "+acertos+" gatos!<br><br>"+premio
+
+}
+
+/* CONTADOR RELACIONAMENTO */
+
+let inicio=new Date("2024-06-25T00:00:00")
+
+function atualizarContador(){
+
+let agora=new Date()
+
+let diff=agora-inicio
+
+let dias=Math.floor(diff/86400000)
+let horas=Math.floor(diff/3600000)%24
+let minutos=Math.floor(diff/60000)%60
+let segundos=Math.floor(diff/1000)%60
+
+document.getElementById("contador").innerHTML=
+dias+" dias "+horas+"h "+minutos+"m "+segundos+"s"
+
+}
+
+setInterval(atualizarContador,1000)
+
+/* QUIZ */
+
+let perguntas=[
+
+{
+p:"Onde nos conhecemos?",
+o:["Instagram","Escola","Jogo","Amigos"],
+c:1
+},
+
+{
+p:"Qual nossa data especial?",
+o:["25/06/2024","10/10/2024","01/01/2024","14/02/2024"],
+c:0
+},
+
+{
+p:"Quem ama mais?",
+o:["Eu","Você","Os dois","Impossível medir"],
+c:3
+}
+
+]
+
+let atual=0
+
+function carregarPergunta(){
+
+let p=perguntas[atual]
+
+document.getElementById("pergunta").innerText=p.p
+
+let opcoes=""
+
+p.o.forEach((o,i)=>{
+
+opcoes+=`<div class="opcao" onclick="responder(${i})">${o}</div>`
+
+})
+
+document.getElementById("opcoes").innerHTML=opcoes
+document.getElementById("feedback").innerText=""
+
+}
+
+function responder(i){
+
+let p=perguntas[atual]
+
+if(i==p.c){
+document.getElementById("feedback").innerText="✅ Acertou!"
+}else{
+document.getElementById("feedback").innerText="❌ Errou!"
+}
+
+setTimeout(()=>{
+
+atual++
+
+if(atual>=perguntas.length){
+trocarTela(6)
+}else{
+carregarPergunta()
+}
+
+},1000)
+
+}
+
+carregarPergunta()
+
+</script>
+
+</body>
+</html>
